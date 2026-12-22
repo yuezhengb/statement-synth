@@ -29,6 +29,7 @@ python -m venv .venv
 ```bash
 statement-synth --pages 2 --rows 12 --out sample-statement.pdf
 statement-synth --layout dense --pages 2 --rows 30 --out compact-statement.pdf
+statement-synth --locale zh_CN --seed 7 --out synthetic-zh-cn.pdf
 ```
 
 | Flag | Default | Meaning |
@@ -39,8 +40,14 @@ statement-synth --layout dense --pages 2 --rows 30 --out compact-statement.pdf
 | `--out` | `statement.pdf` | Output path |
 | `--bank-name` | `Example National Bank` | Header bank label |
 | `--layout` | `standard` | Layout preset: `standard` or more compact `dense` |
+| `--locale` | `en` | Synthetic text preset: `en` or `zh_CN` |
 
-Every file is marked **SYNTHETIC / NOT A REAL STATEMENT** in the header and footer.
+`zh_CN` uses dates like `2026/01/02`, a `¥` currency prefix, and fictional pinyin
+descriptions. It uses the built-in font and does not require CJK fonts. With the
+same seed, locale and other options, the PDF is reproducible.
+
+Every page, including automatic overflow pages, is marked
+**SYNTHETIC / NOT A REAL STATEMENT** in the header and footer.
 
 ## Contributing
 
